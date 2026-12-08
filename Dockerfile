@@ -7,7 +7,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/terradrift ./cmd/terradrift
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN addgroup -S terradrift && adduser -S -G terradrift terradrift
 # Upgrade OpenSSL with the base image so Docker Scout's critical/high gate stays green.
 RUN apk --no-cache upgrade \
